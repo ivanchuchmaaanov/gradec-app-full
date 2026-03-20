@@ -8,204 +8,216 @@
 import SwiftUI
 
 struct CalculateView: View {
-    
-    @State private var courseName = ""
-    @State private var grade = ""
-    @State private var credits = ""
-    @State private var selectedID: String? = nil
-    
     @ObservedObject var data: SharedData
+    @State var courseName: String = ""
+    @State private var courseGrade: String = "B"
+    @State private var GPA: String = "92"
+    @State private var gradePercentage: String = ""
+    @State private var assignmentWeight: String = ""
+    @State private var addGrade: Bool = false
+    @State private var typeOfWork: String = ""
+    @State private var workName: String = ""
+    @State private var workWeight: String = ""
+    
+    @State private var typesOfWorks: [String] = [
+        "Classwork", "Homework", "Exam", "Quiz", "Test", "Project", "Essay", "Presentation", "Participation"
+    ]
+    
+    @StateObject private var courseVM = CoursesViewModel()
     
     var body: some View {
         
         ScrollView{
-            VStack(spacing: 0){
-                HStack(spacing: 0){
-                    Spacer()
+            
+            VStack{
+                
+                Text("Add Assignment")
+                    .foregroundColor(data.textColor)
+                    .font(Font.custom("Inter", size: 18))
+                    .bold()
+                
+                Text("CURRENT GRADE")
+                    .foregroundColor(data.milkyHoney)
+                    .font(Font.custom("Inter", size: 13))
+                    .padding(.top, 35)
+                    .kerning(4)
+                
+                ZStack{
                     
-                    HStack(spacing: 0){
-                        VStack(spacing: 0){
-                            Text("GPA Calc")
-                                .foregroundColor(.white)
-                                .font(Font.custom("Viga-Regular", size: 48))
-                                .bold()
-                                .padding(.leading, 15)
-                            
-                            Text("Find out your GPA")
-                                .font(Font.custom("Viga-Regular", size: 16))
-                                .padding(.leading, 0)
-                                .offset(x: -20, y: -0)
-                                .opacity(0.7)
+                    Text("%")
+                        .foregroundColor(data.orange)
+                        .font(Font.custom("Inter", size: 40))
+                        .bold()
+                        .offset(x: 65, y: 15)
+                    
+                    Text(GPA)
+                        .foregroundColor(data.orange)
+                        .shadow(color: data.orange, radius: 15)
+                        .font(Font.custom("Inter", size: 80))
+                        .bold()
+                }
+                .offset(x: -12)
+                
+                Menu{
+                    
+                    ForEach(courseVM.courses){ course in
+                        
+                        Button(course.name){
+                            courseName = course.name
                         }
+                    }
+                } label : {
+                    
+                    ZStack{
                         
+                        TextField("", text: $courseName)
+                            .padding()
+                            .padding(.leading, -125)
+                            .frame(width: 318)
+                            .glassEffect()
+                            .padding(.horizontal, 30)
+                            .foregroundColor(data.textColor)
+                            .font(Font.custom("Inter", size: 14))
+                            .bold()
+                            .disabled(true)
                         
-                        Spacer()
-                    }
-                    .foregroundColor(.white)
-                    .padding(EdgeInsets(top: 10, leading: 0, bottom: 10, trailing: 72))
-                    
-                }
-                .frame(maxWidth: .infinity, maxHeight: 120)
-                .cornerRadius(20)
-                .ignoresSafeArea()
-                
-                
-                
-                
-                
-                TextField("Course name", text: $courseName)
-                    .padding(30)
-                    .frame(maxHeight: 60)
-                    .glassEffect()
-                    .padding(EdgeInsets(top: 40, leading: 25, bottom: 5, trailing: 25))
-                    .font(Font.custom("Ubuntu-Regular", size: 20))
-
-                
-                TextField("Enter your grade, %", text: $grade)
-                    .padding(30)
-                    .frame(maxHeight: 60)
-                    .glassEffect()
-                    .padding(EdgeInsets(top: 15, leading: 25, bottom: 5, trailing: 25))
-                    .font(Font.custom("Ubuntu-Regular", size: 20))
-                
-                
-                HStack(spacing: 0){
-                    Text("Course List:")
-                        .font(Font.custom("Oswald", size: 24))
-                        .foregroundColor(.white)
-                        .padding(.leading, 20)
-                        .padding(.top, 45)
-                    
-                    Spacer()
-                }
-                
-                
-                Grid{
-                    GridRow{
-                        gridItem(title: "math", text: $courseName)
-                        gridItem(title: "bio", text: $courseName)
-                        gridItem(title: "ict", text: $courseName)
-                        gridItem(title: "sci", text: $courseName)
-                    }
-                    
-                    GridRow{
-                        gridItem(title: "his", text: $courseName)
-                        gridItem(title: "PE", text: $courseName)
-                        gridItem(title: "math", text: $courseName)
-                        gridItem(title: "math", text: $courseName)
-                    }
-                }
-                .foregroundColor(.white)
-                .font(Font.custom("Ubuntu-Regular", size: 18))
-                .padding(.top, 15)
-                
-                
-                HStack(spacing: 0){
-                    Text("Kind of the work:")
-                        .foregroundColor(.white)
-                        .font(Font.custom("Oswald", size: 24))
-                        .padding(EdgeInsets(top: 45, leading: 20, bottom: 0, trailing: 0))
-                    
-                    Spacer()
-                }
-                
-                Grid{
-                    GridRow{
-                        typeOfWorkItem(id: "homework", selectedID: $selectedID, typeOfwork: "Homework", imageName: "house.fill", startColot: .red, endColor: .orange, gradeWeight: $data.homeWorkWeight)
+                        Text("COURSE NAME")
+                            .background(Color(.sRGB, red: 27/255, green: 27/255, blue: 27/255))
+                            .foregroundColor(data.milkyHoney)
+                            .font(Font.custom("Inter", size: 11))
+                            .offset(x: -93, y: -25)
+                            .bold()
                         
-                        typeOfWorkItem(id: "test", selectedID: $selectedID, typeOfwork: "Test", imageName: "book.fill", startColot: .green, endColor: .mint, gradeWeight: $data.testWeight)
+                        Image(systemName: "graduationcap")
+                            .resizable()
+                            .frame(width: 18, height: 18)
+                            .foregroundColor(data.milkyHoney)
+                            .bold()
+                            .offset(x: -130, y: 1)
                     }
+                }
+                .onAppear{
                     
-                    GridRow{
-                        typeOfWorkItem(id: "Project", selectedID: $selectedID, typeOfwork: "Project", imageName: "message.fill", startColot: .blue, endColor: .mint, gradeWeight: $data.projectWeight)
-                        
-                        typeOfWorkItem(id: "klasswork", selectedID: $selectedID, typeOfwork: "Classwork", imageName: "pencil.circle.fill", startColot: .purple, endColor: .pink, gradeWeight: $data.classWorkWeight)
-                    }
-                    .padding(.top, 5)
+                    courseVM.fetchCourses()
+                }
+                
+                ZStack{
                     
-                }
-                .foregroundColor(.white)
-                .font(Font.custom("Ubuntu-Regular", size: 18))
-                .padding(.top, 15)
-                
-                
-                HStack(spacing: 0){
-                    Text("Class Credits")
-                        .foregroundColor(.white)
-                        .font(Font.custom("Oswald", size: 24))
-                        .padding(EdgeInsets(top: 45, leading: 20, bottom: 0, trailing: 0))
-                    Spacer()
-                }
-                
-                TextField("3.0", text: $credits)
-                    .padding(30)
-                    .frame(maxHeight: 40)
-                    .glassEffect()
-                    .padding(EdgeInsets(top: 15, leading: 25, bottom: 5, trailing: 25))
-                    .font(Font.custom("Ubuntu-Regular", size: 18))
-                
-                
-                HStack(spacing: 0){
-                    Text("Your grade")
-                        .font(Font.custom("Oswald", size: 24))
-                        .foregroundColor(.white)
-                        .padding(.leading, 25)
+                    TextField("", text: $assignmentWeight)
+                        .padding()
+                        .padding(.leading, 35)
+                        .frame(width: 318)
+                        .glassEffect()
+                        .padding(.horizontal, 30)
+                        .foregroundColor(data.textColor)
+                        .font(Font.custom("Inter", size: 14))
+                        .bold()
                     
-                    Spacer()
-                }
-                .padding(.top, 45)
-                
-                Text("4.2 - A")
-                    .font(Font.custom("ubuntu-bold", size: 60))
-                    .foregroundStyle(LinearGradient(colors: [.green, .mint], startPoint: .topLeading, endPoint: .bottomTrailing))
-                
-                Button("Calculate GPA"){
+                    Text("ASSIGNMENT WEIGHT")
+                        .background(Color(.sRGB, red: 27/255, green: 27/255, blue: 27/255))
+                        .foregroundColor(data.milkyHoney)
+                        .font(Font.custom("Inter", size: 11))
+                        .offset(x: -70, y: -25)
+                        .bold()
+                        .disabled(true)
                     
+                    Image(systemName: "percent")
+                        .resizable()
+                        .frame(width: 16, height: 13)
+                        .foregroundColor(data.milkyHoney)
+                        .bold()
+                        .offset(x: -130, y: 1)
                 }
-                .padding(.top, 30)
-                .foregroundColor(.white)
-                .font(Font.custom("Oswald", size: 18))
-                .buttonStyle(.glassProminent)
+                .padding(.top, 20)
+                    
                 
-                Button("Add grade to course"){
-                }
-                .padding(.top, 10)
-                .foregroundColor(.white)
-                .font(Font.custom("Oswald", size: 18))
-                .buttonStyle(.glass)
-                .padding(.bottom, 50)
-                
+                buttonsGrid(text: $assignmentWeight)
+                    .padding(.top, 15)
                 
                 Spacer()
-            }
-            
-        }
-        .frame(maxWidth: .infinity)
-        .background(Image("bg"))
-        .overlay(alignment: .top) {
-            GeometryReader { geo in
-                ZStack {
-                    Rectangle()
-                        .fill(.ultraThinMaterial)
-                        .blur(radius: 10)
-                    
-                    LinearGradient(
-                        colors: [
-                            .black.opacity(0.3),
-                            .black.opacity(0.15),
-                            .clear
-                        ],
-                        startPoint: .top,
-                        endPoint: .bottom
-                    )
-                }
-                .offset(y: -15)
-                .frame(height: geo.safeAreaInsets.top)
-                .ignoresSafeArea(edges: .top)
                 
+                Button("Add To GPA"){
+                    
+                    if Double(assignmentWeight) ?? 0 <= 100 && Double(assignmentWeight) ?? 0 > 0 {
+                        
+                        addGrade = true
+                    }
+                }
+                .frame(width: 318, height: 64)
+                .background(data.orange)
+                .cornerRadius(9999)
+                .shadow(color: data.orange, radius: 15)
+                .foregroundColor(.black)
+                .font(Font.custom("Inter", size: 18))
+                .bold()
+                .padding(.top, 25)
+                .padding(.bottom, 100)
+                .sheet(isPresented: $addGrade){
+                    
+                    VStack{
+                        
+                        Text("Adding Assignment")
+                            .foregroundColor(data.textColor)
+                            .font(Font.custom("Inter", size: 16))
+                            .bold()
+                            .padding(.top, 30)
+                        
+                        Menu{
+                            
+                            ForEach(typesOfWorks, id: \.self) { type in
+                                
+                                Button(type){
+                                    
+                                    typeOfWork = type
+                                }
+                            }
+                        } label : {
+                            
+                            customtextField(text: $typeOfWork, title: "TYPE OF WORK", imageName: "questionmark.folder")
+                                .padding(.top, 40)
+                                .disabled(true)
+                        }
+                        
+                        customtextField(text: $workName, title: "WORK NAME", imageName: "character.textbox")
+                            .padding(.top, 20)
+                        
+                        customtextField(text: $workWeight, title: "ASSIGNMET WEIGHT", imageName: "scalemass")
+                            .padding(.top, 20)
+                        
+                        Button("Add Assignment"){
+                            
+                            Task{
+                                
+                                do{
+                                    try await addNewTypeOfWork(workName: workName, courseName: courseName, score: assignmentWeight, maxScore: "", typeOfWork, workWeight)
+                                    
+                                    print("Grade added successful")
+                                } catch {
+                                    print(error.localizedDescription)
+                                }
+                            }
+                        }
+                        .frame(width: 318, height: 60)
+                        .background(data.orange)
+                        .foregroundColor(.black)
+                        .font(Font.custom("Inter", size: 14))
+                        .bold()
+                        .cornerRadius(9999)
+                        .shadow(color: data.orange, radius: 20)
+                        .padding(.top, 25)
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(Color(.sRGB, red: 27/255, green: 27/255, blue: 27/255))
+                    .padding(.bottom, 45)
+                    .ignoresSafeArea()
+                }
             }
+            .frame(maxWidth: .infinity)
+            .padding(.top, 75)
         }
+        .ignoresSafeArea()
         .scrollIndicators(.hidden)
+        .background(Color(.sRGB, red: 27/255, green: 27/255, blue: 27/255))
     }
 }
 

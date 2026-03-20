@@ -6,444 +6,755 @@
 //
 
 import SwiftUI
+import Foundation
 
 struct ProfileView: View {
-    
-    @State var subscriptionStatus: String = "Premium 👑"
-    @State private var goToProfileSettins = false
-    @State private var firstName = "Ivan"
-    @State private var lastName = "Chuchmanov"
-    @EnvironmentObject private var avatarStore: AvatarStore
-    
-    @State private var goToChangeEducationLevel = false
-    @State private var goToChangeGradingScale = false
-    @State private var gotoChangeAcademicYear = false
-    @State private var goToChangeGoal = false
-    @State private var gotoGeneratePDF = false
-    
-    @State private var selectedEducationLevel: String? = "High School"
-    @State private var selectedAcademicYear: Int = 9
 
-    @State private var selectedSystem: GradingSystem = GradingSystem.standard
-    
+    @State private var goToProfileSettins = false
+    @State private var fullName: String = "Student"
+    @State private var educationLevel: String = "None"
+    @State private var complitedCourses: String = "14"
+    @State private var targetGPA: String = ""
+    @State private var appTheme: String = "Dark"
+    @EnvironmentObject private var avatarStore: AvatarStore
+
     @ObservedObject var data: SharedData
-    @State private var gradeGoal: String = "4.2"
     @Binding var notificationState: Bool
     @Binding var backUpToIcloud: Bool
-  
+
+    @EnvironmentObject var appViewModel: AppViewModel
     
+    @State private var goToNotificationSettings: Bool = false
+    @State private var goToAccountDetails: Bool = false
+    @State private var goToAppThemeSettings: Bool = false
+    @State private var goToGPAGoal: Bool = false
+    @State private var gradeUpdatesNotifications: Bool = false
+    @State private var upcomingEventsNotifications: Bool = false
+    @State private var courseAnnoncementsNOtificoations: Bool = false
+    @State private var peerMessagesNotifications: Bool = false
+    @State private var dailyRemindersNotifications: Bool = false
+
     var body: some View {
-        NavigationStack{
-            ScrollView{
-                VStack(spacing: 0){
-                    HStack(spacing: 0){
-                        Text("Profile")
-                            .foregroundColor(.white)
-                            .font(Font.custom("Viga-Regular", size: 34))
-                            .padding(.leading, 25)
-                            .padding(.top, 10)
-                        
-                        Spacer()
-                    }
-                    
-                    
-                    Button{
-                        goToProfileSettins = true
-                    }label: {
-                        
-                        HStack(spacing: 0){
-                            ZStack{
-                                Circle()
-                                    .frame(maxWidth: 80, maxHeight: 80)
-                                    .foregroundStyle(LinearGradient(colors: [.purple, .pink], startPoint: .topLeading, endPoint: .bottomTrailing))
-                                    .padding(.leading, 25)
-                                
-                                
-                                if let uiImage = avatarStore.image {
-                                    Image(uiImage: uiImage)
-                                        .resizable()
-                                        .scaledToFill()
-                                        .frame(maxWidth: 75,
-                                               maxHeight: 75)
-                                        .clipShape(Circle())
-                                        .padding(.leading, 25)
-                                } else {
-                                    Image("ProfileImage")
-                                        .resizable()
-                                        .scaledToFill()
-                                        .frame(maxWidth: 75,
-                                               maxHeight: 75)
-                                        .clipShape(Circle())
-                                        .padding(.leading, 25)
-                                    
-                                }
-                                
-                                
-                            }
-                            
-                            VStack(spacing: 0){
-                                HStack{
-                                    Text(subscriptionStatus)
-                                        .foregroundColor(.white.opacity(0.5))
-                                        .font(Font.custom("Ubuntu-regular", size: 14))
-                                    
-                                    Spacer()
-                                }
-                                
-                                HStack{
-                                    Text("\(firstName) \(lastName)")
-                                        .foregroundColor(.white)
-                                        .font(Font.custom("Oswald", size: 20))
-                                    
-                                    Spacer()
-                                }
-                            }
-                            .padding(.leading, 25)
-                            
-                            Image(systemName: "arrow.right")
-                                .foregroundColor(.white)
-                                .padding(.trailing, 25)
-                            
-                        }
-                    }
-                    .frame(maxWidth: .infinity, idealHeight: 120)
-                    .background(Color(.sRGB, red:  20/255, green: 20/255, blue: 20/255).opacity(0.70))
-                    .cornerRadius(25)
-                    .padding(.horizontal, 35)
-                    .padding(.top, 40)
-                    .navigationDestination(isPresented: $goToProfileSettins){
-                        ProfileSettings(userN: $firstName, userS: $lastName)
-                    }
-                    
-                    
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 0) {
                     
                     HStack{
-                        Text("Personal info")
-                            .foregroundColor(.white)
-                            .font(Font.custom("Oswald", size: 24))
-                            .padding(.leading, 25)
-                            .padding(.top, 50)
+                        Text("Profile")
+                            .foregroundColor(data.textColor)
+                            .font(Font.custom("Inter", size: 22))
+                            .bold()
+                    }
+                    .padding(.top, 5)
+                    
+                    Button {
+                        goToProfileSettins = true
+                    } label: {
+                        
+                        ZStack {
+                            Circle()
+                                .fill(.clear)
+                                .frame(width: 120, height: 120)
+                                .overlay(
+                                    Circle()
+                                        .stroke(data.orange, lineWidth: 3)
+                                        .shadow(color: data.orange, radius: 15)
+                                )
+                                .padding(30)
+                            
+                            
+                            if let uiImage = avatarStore.image {
+                                Image(uiImage: uiImage)
+                                    .resizable()
+                                    .scaledToFill()
+                                    .frame(
+                                        maxWidth: 112,
+                                        maxHeight: 112
+                                    )
+                                    .clipShape(Circle())
+                                
+                            } else {
+                                Circle()
+                                    .fill(.white)
+                                    .scaledToFill()
+                                    .frame(
+                                        maxWidth: 100,
+                                        maxHeight: 100
+                                    )
+                                    .clipShape(Circle())
+                                
+                                Text("ST")
+                                    .font(Font.custom("Inter", size: 20))
+                                    .foregroundColor(data.textColor)
+                            }
+                        }
+                    }
+                    .navigationDestination(isPresented: $goToProfileSettins) {
+                        ProfileSettings()
+                            .environmentObject(AppViewModel())
+                    }
+                    .padding(.top, 30)
+                    
+                    VStack{
+                        Text(fullName)
+                            .foregroundColor(data.textColor)
+                            .font(Font.custom("Inter", size: 24))
+                            .task {
+
+                                if ProcessInfo.processInfo.environment["XCODE_RUNNING_FOR_PREVIEWS"] == "1" {
+                                    fullName = "Preview Student"
+                                    return
+                                }
+
+                                do{
+                                    fullName = try await getName()
+                                } catch {
+                                    print(error.localizedDescription)
+                                }
+                            }
+                            .padding(.top, 5)
+                            .bold()
+                        
+                        Text("School Level: \(educationLevel)")
+                            .foregroundColor(data.milkyHoney)
+                            .font(Font.custom("Inter", size: 14))
+                            .task {
+
+                                if ProcessInfo.processInfo.environment["XCODE_RUNNING_FOR_PREVIEWS"] == "1" {
+                                    educationLevel = "High School"
+                                    return
+                                }
+
+                                do{
+                                    educationLevel = try await getEducationLevel()
+                                } catch {
+                                    print(error.localizedDescription)
+                                }
+                            }
+                    }
+                    .offset(y: -15)
+                    
+                    HStack{
+                        VStack{
+                            Image(systemName: "graduationcap")
+                                .resizable()
+                                .frame(width: 25, height: 25)
+                                .foregroundColor(data.textColor)
+                                .offset(y: -3)
+                            
+                            Text(complitedCourses)
+                                .font(Font.custom("Inter", size: 30))
+                                .bold()
+                                .foregroundColor(data.textColor)
+                                .offset(y: -10)
+                            
+                            Text("COURSES\nCOMPLITED")
+                                .multilineTextAlignment(.center)
+                                .foregroundColor(data.milkyHoney)
+                                .font(Font.custom("Inter", size: 10))
+                                .offset(y: -5)
+                                .kerning(1)
+                        }
+                        .frame(width: 149, height: 142)
+                        .background(Color(.sRGB, red: 42/255, green: 42/255, blue: 42/255))
+                        .cornerRadius(32)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 32)
+                                .stroke(.gray.opacity(0.8), lineWidth: 0.5)
+                        )
+                        .shadow(radius: 15)
+                        
+                        Spacer()
+                        
+                        Button{
+                            goToGPAGoal = true
+                        } label : {
+                            VStack{
+                                
+                                Image(systemName: "medal.star")
+                                    .resizable()
+                                    .frame(width: 25, height: 40)
+                                    .foregroundColor(data.orange)
+                                    .offset(y: -3)
+                                    .shadow(color: data.orange, radius: 10)
+                                
+                                Text(targetGPA)
+                                    .font(Font.custom("Inter", size: 30))
+                                    .bold()
+                                    .foregroundColor(data.orange)
+                                    .offset(y: -10)
+                                    .task {
+
+                                        if ProcessInfo.processInfo.environment["XCODE_RUNNING_FOR_PREVIEWS"] == "1" {
+                                            targetGPA = "4.0"
+                                            return
+                                        }
+
+                                        do {
+                                            targetGPA = try await getGPATarget()
+                                        } catch {
+                                            print(error.localizedDescription)
+                                        }
+                                    }
+                                
+                                Text("TARGET\nGPA")
+                                    .multilineTextAlignment(.center)
+                                    .foregroundColor(data.milkyHoney)
+                                    .font(Font.custom("Inter", size: 10))
+                                    .offset(y: -5)
+                                    .kerning(1)
+                            }
+                            .frame(width: 149, height: 142)
+                            .background(Color(.sRGB, red: 42/255, green: 42/255, blue: 42/255))
+                            .cornerRadius(32)
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 32)
+                                    .stroke(.gray.opacity(0.8), lineWidth: 0.5)
+                            )
+                            .shadow(radius: 15)
+                            .sheet(isPresented: $goToGPAGoal){
+                                VStack{
+                                    
+                                    Text("Set Target GPA")
+                                        .foregroundColor(data.textColor)
+                                        .font(Font.custom("Inter", size: 22))
+                                        .padding(.top, 40)
+                                        .bold()
+                                    
+                                    Spacer()
+                                    
+                                    ZStack{
+                                        
+                                        TextField("", text: $targetGPA)
+                                            .padding()
+                                            .glassEffect()
+                                            .padding(.horizontal, 35)
+                                            .font(Font.custom("Inter", size: 14))
+                                            .foregroundColor(data.textColor)
+                                            .bold()
+                                            .submitLabel(.done)
+                                        
+                                        Text("TARGET GPA")
+                                            .foregroundColor(data.milkyHoney)
+                                            .kerning(1)
+                                            .background(Color(.sRGB, red: 27/255, green: 27/255, blue: 27/255))
+                                            .font(Font.custom("Inter", size: 11))
+                                            .offset(x: -90, y: -25)
+                                        
+                                        Image(systemName: "medal.star")
+                                            .resizable()
+                                            .frame(width: 15, height: 22)
+                                            .foregroundColor(.gray.opacity(0.3))
+                                            .bold()
+                                            .offset(x: -140)
+                                    }
+                                    
+                                    Button("Set"){
+                                        Task{
+                                            
+                                            do{
+                                                
+                                                try await setGPATarget(gpaTarget: Double(targetGPA) ?? 4.0)
+                                            } catch {
+                                                print(error.localizedDescription)
+                                            }
+                                        }
+                                    }
+                                    .padding()
+                                    .buttonStyle(.glassProminent)
+                                    .padding(.top, 25)
+                                    
+                                    Spacer()
+                                }
+                                .frame(maxWidth: .infinity)
+                                .background(Image("loginViewBg").resizable().scaledToFill())
+                            }
+                        }
+                    }
+                    .padding(.top, 40)
+                    .padding(.horizontal, 40)
+                    
+                    HStack{
+                        
+                        Text("ACCOUNT SETTINGS")
+                            .foregroundColor(data.milkyHoney)
+                            .font(Font.custom("Inter", size: 12))
+                            .bold()
+                            .kerning(3)
+                        
                         
                         Spacer()
                     }
-                    
+                    .padding(.horizontal, 50)
+                    .padding(.top, 30)
                     
                     VStack{
+                        Spacer()
+                        
                         Button{
-                            goToChangeEducationLevel = true
+                            goToNotificationSettings = true
                         } label : {
+                            
                             HStack{
-                                Text("Education Level")
-                                    .foregroundColor(.white.opacity(0.9))
-                                    .padding(EdgeInsets(top: 20, leading: 20, bottom: 0, trailing: 0))
-                                    .font(Font.custom("Viga-Regular", size: 16))
+                                
+                                ZStack{
+                                    Rectangle()
+                                        .fill(data.orange.opacity(0.08))
+                                        .frame(width: 48, height: 48)
+                                        .cornerRadius(20)
+                                        .overlay(
+                                            RoundedRectangle(cornerRadius: 20)
+                                                .stroke(data.orange, lineWidth: 0.5)
+                                        )
+                                        .shadow(color: data.orange, radius: 15)
+                                    
+                                    Image(systemName: "bell")
+                                        .foregroundColor(data.orange)
+                                }
                                 
                                 Spacer()
                                 
-                                Text("\(String(selectedEducationLevel!))")
-                                    .foregroundColor(.white.opacity(0.7))
-                                    .font(Font.custom("Viga-Regular", size: 16))
+                                HStack{
+                                    
+                                    Text("Notifications")
+                                        .foregroundColor(data.textColor)
+                                        .font(Font.custom("Inter", size: 15))
+                                        .bold()
+                                    
+                                    Spacer()
+                                }
+                                .padding(.leading, 15)
+                                
+                                Spacer()
+                                
+                                Image(systemName: "arrow.right")
+                                    .foregroundColor(.gray.opacity(0.3))
+                            }
+                            .padding(.horizontal, 20)
+                            .padding(.top, 25)
+                        }
+                        .frame(height: 81)
+                        .sheet(isPresented: $goToNotificationSettings){
+                            VStack{
+                                
+                                Text("Notifications")
+                                    .foregroundColor(data.textColor)
+                                    .font(Font.custom("Inter", size: 18))
+                                    .bold()
                                     .padding(.top, 20)
                                 
-                                Image(systemName: "pencil")
-                                    .foregroundColor(.white.opacity(0.7))
-                                    .padding(.top, 17)
-                                    .padding(.trailing, 20)
-                            }
-                        }
-                        .navigationDestination(isPresented: $goToChangeEducationLevel){
-                            EducationLevel(selectedID: $selectedEducationLevel)
-                        }
-                        
-                        Divider()
-                            .foregroundColor(.white)
-                            .padding(.horizontal, 10)
-                        
-                        Button{
-                            goToChangeGradingScale = true
-                        } label : {
-                            HStack{
-                                Text("Grading System")
-                                    .foregroundColor(.white.opacity(0.9))
-                                    .font(Font.custom("Viga-Regular", size: 16))
-                                    .padding(EdgeInsets(top: 10, leading: 20, bottom: 0, trailing: 0))
+                                HStack{
+                                    
+                                    Text("ACADEMIC ALERTS")
+                                        .font(Font.custom("Inter", size: 12))
+                                        .foregroundColor(data.milkyHoney)
+                                        .kerning(1)
+                                    
+                                    Spacer()
+                                }
+                                .padding(.horizontal, 35)
+                                .padding(.top, 40)
                                 
+                                VStack{
+                                    
+                                    Spacer()
+                                    
+                                    HStack{
+                                        
+                                        ZStack{
+                                            
+                                            Rectangle()
+                                                .fill(data.orange.opacity(0.08))
+                                                .frame(width: 38, height: 38)
+                                                .cornerRadius(15)
+                                                .overlay(
+                                                    RoundedRectangle(cornerRadius: 15)
+                                                        .stroke(data.orange, lineWidth: 0.5)
+                                                )
+                                            
+                                            Image(systemName: "graduationcap")
+                                                .foregroundColor(data.orange)
+                                                .bold()
+                                        }
+                                        .shadow(color: data.orange, radius: 15)
+
+                                        
+                                        Text("Grade Updates")
+                                            .foregroundColor(data.textColor)
+                                            .font(Font.custom("Inter", size: 14))
+                                            .bold()
+                                            .padding(.leading, 10)
+                                        
+                                        Spacer()
+                                        
+                                        Toggle("", isOn: $gradeUpdatesNotifications)
+                                    }
+                                    .frame(height: 68)
+                                    .padding(.horizontal, 10)
+                                    .offset(y: 15)
+                                    
+                                    Divider()
+                                        .padding(.horizontal, 15)
+                                    
+                                    HStack{
+                                        
+                                        ZStack{
+                                            
+                                            Rectangle()
+                                                .fill(data.orange.opacity(0.08))
+                                                .frame(width: 38, height: 38)
+                                                .cornerRadius(15)
+                                                .overlay(
+                                                    RoundedRectangle(cornerRadius: 15)
+                                                        .stroke(data.orange, lineWidth: 0.5)
+                                                )
+                                            
+                                            Image(systemName: "calendar")
+                                                .foregroundColor(data.orange)
+                                                .bold()
+                                        }
+                                        .shadow(color: data.orange, radius: 15)
+
+                                        Text("Upcoming Deadlines")
+                                            .foregroundColor(data.textColor)
+                                            .font(Font.custom("Inter", size: 14))
+                                            .bold()
+                                            .padding(.leading, 10)
+                                        
+                                        Spacer()
+                                        
+                                        Toggle("", isOn: $upcomingEventsNotifications)
+                                    }
+                                    .frame(height: 68)
+                                    .padding(.horizontal, 10)
+                                    
+                                    Divider()
+                                        .padding(.horizontal, 15)
+                                
+                                    HStack{
+                                        
+                                        ZStack{
+                                            
+                                            Rectangle()
+                                                .fill(data.orange.opacity(0.08))
+                                                .frame(width: 38, height: 38)
+                                                .cornerRadius(15)
+                                                .overlay(
+                                                    RoundedRectangle(cornerRadius: 15)
+                                                        .stroke(data.orange, lineWidth: 0.5)
+                                                )
+                                            
+                                            Image(systemName: "megaphone")
+                                                .foregroundColor(data.orange)
+                                                .bold()
+                                        }
+                                        .shadow(color: data.orange, radius: 15)
+
+                                        Text("Announcement")
+                                            .foregroundColor(data.textColor)
+                                            .font(Font.custom("Inter", size: 14))
+                                            .bold()
+                                            .padding(.leading, 10)
+                                        
+                                        Spacer()
+                                        
+                                        Toggle("", isOn: $courseAnnoncementsNOtificoations)
+                                    }
+                                    .frame(height: 68)
+                                    .padding(.horizontal, 10)
+                                    .offset(y: -15)
+                                    
+                                    Spacer()
+                                }
+                                .frame(width: 318, height: 215)
+                                .background(data.customGray)
+                                .cornerRadius(32)
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 32)
+                                        .stroke(.gray.opacity(0.8), lineWidth: 0.5)
+                                )
+                                .shadow(radius: 15)
+                                .padding(.top, 8)
+                                
+                                Text("Get notified about changes to your academic progress\nand important course-wide updates.")
+                                    .foregroundColor(data.milkyHoney)
+                                    .font(Font.custom("Inter", size: 10))
+                                    .padding(.top, 5)
+                                    .frame(width: 318)
+                                
+                                HStack{
+                                    
+                                    Text("PRODUCTIVITY")
+                                        .kerning(1)
+                                        .foregroundColor(data.milkyHoney)
+                                        .font(Font.custom("Inter", size: 12))
+                                        .padding(.top, 20)
+                                    
+                                    
+                                    Spacer()
+                                }
+                                .padding(.horizontal, 35)
+                                    
+                                    VStack{
+                                        
+                                        Spacer()
+                                        
+                                        HStack{
+                                            
+                                            ZStack{
+                                                
+                                                Rectangle()
+                                                    .fill(data.orange.opacity(0.08))
+                                                    .frame(width: 38, height: 38)
+                                                    .cornerRadius(15)
+                                                    .overlay(
+                                                        RoundedRectangle(cornerRadius: 15)
+                                                            .stroke(data.orange, lineWidth: 0.5)
+                                                    )
+                                                
+                                                Image(systemName: "alarm")
+                                                    .foregroundColor(data.orange)
+                                                    .bold()
+                                            }
+                                            .shadow(color: data.orange, radius: 15)
+
+                                            
+                                            Text("Daily Reminders")
+                                                .foregroundColor(data.textColor)
+                                                .font(Font.custom("Inter", size: 14))
+                                                .bold()
+                                                .padding(.leading, 10)
+                                            
+                                            Spacer()
+                                            
+                                            Toggle("", isOn: $dailyRemindersNotifications)
+                                        }
+                                        .frame(height: 68)
+                                        .padding(.horizontal, 10)
+                                        .offset(y: 8)
+                                        
+                                        Divider()
+                                            .padding(.horizontal, 15)
+                                        
+                                        HStack{
+                                            
+                                            ZStack{
+                                                
+                                                Rectangle()
+                                                    .fill(data.orange.opacity(0.08))
+                                                    .frame(width: 38, height: 38)
+                                                    .cornerRadius(15)
+                                                    .overlay(
+                                                        RoundedRectangle(cornerRadius: 15)
+                                                            .stroke(data.orange, lineWidth: 0.5)
+                                                    )
+                                                
+                                                Image(systemName: "message")
+                                                    .foregroundColor(data.orange)
+                                                    .bold()
+                                            }
+                                            .shadow(color: data.orange, radius: 15)
+
+                                            Text("Peer Messages")
+                                                .foregroundColor(data.textColor)
+                                                .font(Font.custom("Inter", size: 14))
+                                                .bold()
+                                                .padding(.leading, 10)
+                                            
+                                            Spacer()
+                                            
+                                            Toggle("", isOn: $peerMessagesNotifications)
+                                        }
+                                        .frame(height: 68)
+                                        .padding(.horizontal, 10)
+                                        .offset(y: -8)
+                                        
+                                        Spacer()
+                                    }
+                                    .frame(width: 318, height: 140)
+                                    .background(data.customGray)
+                                    .cornerRadius(32)
+                                    .overlay(
+                                        RoundedRectangle(cornerRadius: 32)
+                                            .stroke(.gray.opacity(0.8), lineWidth: 0.5)
+                                    )
+                                    .shadow(radius: 15)
+                                    .padding(.top, 8)
+
                                 Spacer()
                                 
-                                Text("\(selectedSystemTitle)")
-                                    .foregroundColor(.white.opacity(0.7))
-                                    .font(Font.custom("Viga-Regular", size: 16))
-                                    .padding(.top, 10)
-                                
-                                Image(systemName: "pencil")
-                                    .foregroundColor(.white.opacity(0.7))
-                                    .padding(.top, 10)
-                                    .padding(.trailing, 20)
+                                Button{
+                                    //UserDefaults Settings
+                                } label : {
+                                    HStack{
+                                        Text("Save Settings")
+                                            .foregroundColor(.white)
+                                            .font(Font.custom("Inter", size: 16))
+                                            .bold()
+                                    }
+                                    .frame(width: 318, height: 45)
+                                    .background(data.orange.opacity(0.08))
+                                    .cornerRadius(9999)
+                                    .overlay(
+                                        RoundedRectangle(cornerRadius: 9999)
+                                            .stroke(data.orange, lineWidth: 0.5)
+                                    )
+                                    .shadow(color: data.orange, radius: 15)
+                                }
+                                .padding(.bottom, 25)
                             }
+                            .frame(maxWidth: .infinity)
+                            .background(Color(.sRGB, red: 27/255, green: 27/255, blue: 27/255))
                         }
-                        .navigationDestination(isPresented: $goToChangeGradingScale){
-                            GradingScale(selectedSystem: $selectedSystem)
-                        }
-                        
-                        var selectedSystemTitle: String {
-                               switch selectedSystem {
-                               case GradingSystem.standard: return "Standard US (A-F)"
-                               case GradingSystem.plusMinus: return "Plus / Minus"
-                               case GradingSystem.percentage: return "Percentage only"
-                               case .gpa4: return "GPA 4.0 Scale"
-                               case GradingSystem.custom: return "Custom"
-                               }
-                           }
-                        
                         
                         Divider()
-                            .padding(.horizontal, 10)
                         
                         Button{
-                            gotoChangeAcademicYear = true
+                            goToAccountDetails = true
                         } label: {
                             
                             HStack{
-                                Text("Academic year")
-                                    .foregroundColor(.white.opacity(0.9))
-                                    .font(Font.custom("Viga-Regular", size: 16))
-                                    .padding(EdgeInsets(top: 10, leading: 20, bottom: 20, trailing: 0))
+                                ZStack{
+                                    Rectangle()
+                                        .fill(data.orange.opacity(0.08))
+                                        .frame(width: 48, height: 48)
+                                        .cornerRadius(20)
+                                        .overlay(
+                                            RoundedRectangle(cornerRadius: 20)
+                                                .stroke(data.orange, lineWidth: 0.5)
+                                        )
+                                        .shadow(color: data.orange, radius: 15)
+                                    
+                                    Image(systemName: "person")
+                                        .foregroundColor(data.orange)
+                                }
                                 
                                 Spacer()
                                 
+                                HStack{
+                                    
+                                    Text("Account Details")
+                                        .foregroundColor(data.textColor)
+                                        .font(Font.custom("Inter", size: 15))
+                                        .bold()
+                                    
+                                    Spacer()
+                                }
+                                .padding(.leading, 15)
                                 
-                                Text("\(selectedAcademicYear)th Grade")
-                                    .padding(EdgeInsets(top: 5, leading: 0, bottom: 15, trailing: 5))
-                                    .foregroundColor(.white.opacity(0.7))
-                                    .font(Font.custom("Viga-Regular", size: 16))
+                                Spacer()
                                 
-                                Image(systemName: "pencil")
-                                    .foregroundColor(.white.opacity(0.7))
-                                    .padding(EdgeInsets(top: 5, leading: 0, bottom: 15, trailing: 20))
+                                Image(systemName: "arrow.right")
+                                    .foregroundColor(.gray.opacity(0.3))
                             }
+                            .padding(.horizontal, 20)
                         }
-                        .navigationDestination(isPresented: $gotoChangeAcademicYear){
-                            AcademicYear(selectedValue: $selectedAcademicYear)
+                        .frame(height: 81)
+                        .navigationDestination(isPresented: $goToAccountDetails){
+                            ProfileSettings()
                         }
-            
-                    
-                    }
-                    .frame(maxWidth: .infinity, idealHeight: 165)
-                    .background(Color(.sRGB, red:  20/255, green: 20/255, blue: 20/255).opacity(0.70))
-                    .cornerRadius(25)
-                    .padding(.horizontal, 35)
-                    .padding(.top, 10)
-                    
-                    
-
-                    VStack{
-                        HStack{
-                            Text("My goal grade")
-                                .foregroundColor(.white)
-                                .font(Font.custom("Viga-Regular", size: 16))
-                                .padding(.leading, 20)
-                                
-                            Spacer()
-                        }
-                        .layoutPriority(2)
+                        
+                        Divider()
+                        
+                        Button{
                             
-                        HStack{
-                            Text("\(data.goalGrade)")
-                                .font(Font.custom("Viga-regular", size: 40).bold())
-                                .padding(.leading, 20)
-                                .foregroundStyle(LinearGradient(colors: [.mint, .green], startPoint: .topLeading, endPoint: .bottomTrailing))
+                        } label : {
+                            
+                            HStack{
+                                ZStack{
+                                    Rectangle()
+                                        .fill(data.orange.opacity(0.08))
+                                        .frame(width: 48, height: 48)
+                                        .cornerRadius(20)
+                                        .overlay(
+                                            RoundedRectangle(cornerRadius: 20)
+                                                .stroke(data.orange, lineWidth: 0.5)
+                                        )
+                                        .shadow(color: data.orange, radius: 15)
+                                    
+                                    Image(systemName: "paintpalette")
+                                        .foregroundColor(data.orange)
+                                }
                                 
-                            Spacer()
+                                Spacer()
                                 
-                            Button{
-                                goToChangeGoal = true
-                            } label : {
-                                Text("Change")
-                                    .foregroundColor(.white)
-            
+                                HStack{
+                                    
+                                    Text("App Theme")
+                                        .foregroundColor(data.textColor)
+                                        .font(Font.custom("Inter", size: 15))
+                                        .bold()
+                                    
+                                    Spacer()
+                                }
+                                .padding(.leading, 15)
+                                
+                                Spacer()
+                                
+                                Text(appTheme)
+                                    .foregroundColor(data.orange)
+                                    .font(Font.custom("Inter", size: 13))
+                                    .bold()
+                                    .frame(width: 53, height: 28)
+                                    .background(data.orange.opacity(0.08))
+                                    .cornerRadius(9999)
+                                
+                                Image(systemName: "arrow.right")
+                                    .foregroundColor(.gray.opacity(0.3))
                             }
-                            .padding(5)
-                            .glassEffect()
-                            .padding(.trailing, 20)
-                            .navigationDestination(isPresented: $goToChangeGoal){
-                                Goal(gradeGoal: $gradeGoal)
-                            }
+                            .padding(.horizontal, 20)
+                            .padding(.bottom, 25)
                         }
-                        .layoutPriority(1)
-                    }
-                    .frame(maxWidth: .infinity, idealHeight: 100)
-                    .background(Color(.sRGB, red: 20/255, green: 20/255, blue: 20/255).opacity(0.7))
-                    .cornerRadius(25)
-                    .padding(EdgeInsets(top: 20, leading: 35, bottom: 20, trailing: 35))
-                        
-
-                    HStack{
-                        Text("Settings")
-                            .foregroundColor(.white)
-                            .font(Font.custom("Oswald", size: 24))
-                            .padding(.leading, 25)
-                           
+                        .frame(height: 80)
                         
                         Spacer()
                     }
-                    .padding(.top, 50)
-                    
-                    VStack{
-                        HStack{
-                            Text("Notifications")
-                                .foregroundColor(.white.opacity(0.8))
-                                .font(Font.custom("Viga-Regular", size: 16))
-                                .padding(.leading, 20)
-                                
-                            
-                            Spacer()
-                            
-                            Toggle("", isOn: $notificationState)
-                                .padding(.trailing, 20)
-                        }
-                        .padding(.vertical, 10)
-                        .padding(.top, 10)
-                        
-                        Divider()
-                            .padding(.horizontal, 10)
-                        
-                        
-                        HStack{
-                            Text("Back up to iCloud")
-                                .foregroundColor(.white)
-                                .font(Font.custom("Viga-regular", size: 16))
-                                .padding(.leading, 20)
-                            
-                            Spacer()
-                            
-                            Toggle("", isOn: $backUpToIcloud)
-                                .padding(.trailing, 20)
-                        }
-                        .padding(.vertical, 10)
-                        .padding(.bottom, 10)
-                        
-                        
-                    }
-                    .frame(maxHeight: 200)
-                    .background(Color(.sRGB, red: 20/255, green: 20/255, blue: 20/255, opacity: 0.7))
-                    .cornerRadius(25)
-                    .padding(.horizontal, 35)
-                    .padding(.top, 10)
-                    
-                    
-                    HStack(spacing: 0){
-                        Text("Grade weight")
-                            .foregroundColor(.white)
-                            .font(Font.custom("Oswald", size: 24))
-                            .padding(.leading, 25)
-                            .padding(.top, 50)
-                        
-                        Spacer()
-                    }
-                    
-                    HStack{
-                        Text("How much this grade affects the final score")
-                            .font(Font.custom("Viga-regular", size: 16))
-                            .foregroundColor(.white.opacity(0.3))
-                            .padding(.trailing, 20)
-                    }
-                    
-                    VStack(spacing: 0){
-                        
-                        WorkSettingsItem(gradeWeight: $data.testWeight, data: SharedData(), workName: "Test", weight: "1.4")
-                        
-                        Divider()
-                            .padding(.horizontal, 10)
-                        
-                        WorkSettingsItem(gradeWeight: $data.homeWorkWeight,
-                                         data: SharedData(), workName: "Homework",
-                                         weight: "1.2" )
-                        
-                        Divider()
-                            .padding(.horizontal, 10)
-                        
-                        WorkSettingsItem(gradeWeight: $data.classWorkWeight,
-                                         data: SharedData(), workName: "Classwork",
-                                         weight: "1.05" )
-                        
-                        Divider()
-                            .padding(.horizontal, 10)
-                        
-                        WorkSettingsItem(gradeWeight: $data.projectWeight,
-                                         data: SharedData(), workName: "Project",
-                                         weight: "1.1" )
-                        
-                        Divider()
-                            .padding(.horizontal, 10)
-                        
-                        WorkSettingsItem(gradeWeight: $data.quzzesWeight, data: SharedData(), workName: "Quizzes", weight: data.quzzesWeight)
-                        
-                        Divider()
-                            .padding(.horizontal, 10)
-                        
-                        WorkSettingsItem(gradeWeight: $data.finalExamWeight, data: SharedData(), workName: "Final Exam", weight: data.finalExamWeight)
-                        
-                        Divider()
-                            .padding(.horizontal, 10)
-                        
-                        WorkSettingsItem(gradeWeight: $data.participationWeight, data: SharedData(), workName: "Participation", weight: data.participationWeight)
-                        
-                        Divider()
-                            .padding(.horizontal, 10)
-                        
-                        WorkSettingsItem(gradeWeight: $data.labsWEight, data: SharedData(), workName: "Labs", weight: data.labsWEight)
-                            .padding(.bottom, 10)
-                        
-                      
-                        Spacer()
-                    }
-                    .frame(maxWidth: .infinity, idealHeight: 420)
-                    .background(Color(.sRGB, red: 20/255, green: 20/255, blue: 20/255).opacity(0.7))
-                    .cornerRadius(30)
-                    .padding(.horizontal, 30)
-                    .padding(.top, 10)
-                    
-                    
-                    HStack{
-                        Text("Export statistic")
-                            .foregroundColor(.white)
-                            .font(Font.custom("Oswald", size: 24))
-                            .padding(.leading, 25)
-                           
-                        Spacer()
-                    }
-                    .padding(.top, 50)
+                    .frame(width: 318, height: 244)
+                    .background(data.customGray)
+                    .cornerRadius(32)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 32)
+                            .stroke(.gray.opacity(0.8), lineWidth: 0.5)
+                    )
+                    .shadow(radius: 15)
+                    .padding(.top, 15)
                     
                     Button{
-                        gotoGeneratePDF = true
+                        UserDefaults.standard.set(false, forKey: "isLogin")
+                        appViewModel.isLogin = false
                     } label : {
-                        Text("More info")
-                            .foregroundColor(.white)
-                            .font(Font.custom("Oswald", size: 16))
+                        HStack{
+                            Image(systemName: "iphone.and.arrow.right.outward")
+                                .foregroundColor(.red)
+                            
+                            Text("Sign Out")
+                                .foregroundColor(.red)
+                                .font(Font.custom("Inter", size: 16))
+                                .bold()
+                        }
+                        .frame(width: 318, height: 58)
+                        .background(data.customGray)
+                        .cornerRadius(24)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 24)
+                                .stroke(.red, lineWidth: 0.5)
+                        )
+                        .padding(.horizontal, 20)
+                        .shadow(color: .red.opacity(0.3), radius: 20)
+                        .padding(.bottom, 50)
                     }
-                    .padding(.vertical, 5)
-                    .frame(maxWidth: .infinity, maxHeight: 90)
-                    .glassEffect()
-                    .padding(.top, 10)
-                    .padding(.bottom, 50)
-                    .padding(.horizontal, 35)
-                    .navigationDestination(isPresented: $gotoGeneratePDF){
-                        GeneratePDF()
-                    }
-                    
-                    
-                    Spacer()
+                    .padding(.top, 50)
                 }
             }
             .frame(maxWidth: .infinity)
-            .background(Image("bg"))
+            .background(Color(.sRGB, red: 27/255, green: 27/255, blue: 27/255))
             .overlay(alignment: .top) {
                 GeometryReader { geo in
                     ZStack {
                         Rectangle()
                             .fill(.ultraThinMaterial)
                             .blur(radius: 10)
-                        
+
                         LinearGradient(
                             colors: [
                                 .black.opacity(0.3),
@@ -457,7 +768,6 @@ struct ProfileView: View {
                     .offset(y: -15)
                     .frame(height: geo.safeAreaInsets.top)
                     .ignoresSafeArea(edges: .top)
-                    
                 }
             }
             .scrollIndicators(.hidden)
@@ -465,24 +775,24 @@ struct ProfileView: View {
     }
 }
 
+
+
 #Preview {
     struct PreviewWrapper: View {
 
-            @State var notificationState = true
-            @StateObject var data = SharedData()
-            @State var backUoToIcloud = false
+        @State var notificationState = true
+        @StateObject var data = SharedData()
+        @State var backUoToIcloud = false
 
-            var body: some View {
-
-                ProfileView(
-                    data: data,
-                    notificationState: $notificationState,
-                    backUpToIcloud: $backUoToIcloud
-                    
-                )
-                .environmentObject(AvatarStore())
-            }
+        var body: some View {
+            ProfileView(
+                data: data,
+                notificationState: $notificationState,
+                backUpToIcloud: $backUoToIcloud
+            )
+            .environmentObject(AvatarStore())
         }
+    }
 
-        return PreviewWrapper()
+    return PreviewWrapper()
 }

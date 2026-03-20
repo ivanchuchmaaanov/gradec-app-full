@@ -1,124 +1,203 @@
 import SwiftUI
+import Charts
 
 struct GradeListView: View {
     
     @ObservedObject var dataShare: SharedData = SharedData()
-    @Binding var className: String
-
-
+    @State var selectedCourse: String = "Advanced Physic"
+    @State private var goToAllGrades: Bool = false
+    @State var selectedCourseID: String = ""
+    @State var attendance: String = "98"
+    @State private var openCalc: Bool = false
+    @State private var openAttendanceSettings: Bool = false
+    @State private var grade: String = ""
+    
+    var data: [(Date, Double)]
     
     var body: some View {
-        VStack {
-            HStack{
-                Text(className)
-                    .foregroundColor(.white)
-                    .font(Font.custom("Viga-Regular", size: 48))
-                    .padding(.leading, 20)
+        NavigationStack{
+            ScrollView{
                 
-                Spacer()
-            }
-            
-            HStack{
-                Text("GPA")
-                    .foregroundColor(.white)
-                    .font(Font.custom("Oswald", size: 24))
-                    .bold()
-                
-                Spacer()
-            }
-            .padding(.horizontal, 35)
-            .padding(.top, 45)
-            .offset(y: 70)
-            
-            
-            HStack{
-                Text(dataShare.gpaPersantage[className]!)
-                    .bold()
-                Text("-")
-                Text(dataShare.gpaLetter[className]!)
-                    .padding(.trailing, 0)
-                    .bold()
-            }
-            .foregroundStyle(LinearGradient(
-                colors: [.mint, .green], startPoint: .topLeading, endPoint: .bottomTrailing
-            ))
-            .font(Font.custom("Viga-Regular", size: 68))
-            
-            HStack{
-                Text("Target: A+")
-                    .foregroundColor(.white.opacity(0.7))
-                    .font(Font.custom("Viga-regular", size: 20))
-            }
-            .padding(.bottom, 20)
-            
-            
-            VStack{
-                HStack{
-                    Text("My Progress: \(Int(dataShare.goalProgress[className]! * 100))%")
-                        .foregroundColor(.white)
-                        .font(Font.custom("Oswald", size: 20))
-                        .bold()
-                        .padding(.leading, 20)
-                        .offset(y:-5)
+                VStack {
+                    
+                    ZStack{
+                        Text(selectedCourse)
+                            .font(Font.custom("Inter", size: 22))
+                            .foregroundColor(dataShare.textColor)
+                            .bold()
+                        
+                        Menu{
+                            
+                            Button{
+                                
+                            } label : {
+                                
+                                Label("Edit Course", systemImage: "pencil")
+                            }
+                            
+                            Button{
+                                
+                                openCalc = true
+                            } label : {
+                                
+                                Label("Add Grade", systemImage: "plus.square")
+                            }
+                            
+                            Button{
+                                
+                                Task{
+                                    
+                                    do{
+                                        try await deleteCourse(courseID: selectedCourseID)
+                                    } catch {
+                                        print(error.localizedDescription)
+                                    }
+                                }
+                            } label : {
+                                
+                                Label("Delete Course", systemImage: "trash")
+                                    .tint(.red)
+                            }
+                        } label : {
+                            
+                            ZStack{
+                                
+                                Image(systemName: "circle.grid.2x2.fill")
+                                    .foregroundColor(dataShare.textColor)
+                            }
+                            .frame(width: 35, height: 35)
+                            .glassEffect()
+                        }
+                        .offset(x: 145)
+                        .navigationDestination(isPresented: $openCalc){
+                            CalculateView(data: dataShare, courseName: selectedCourse)
+                        }
+                    }
+                    .padding(.top, 75)
+                    
+                    HStack{
+                        
+                        Spacer()
+                        
+                        NavigationLink(destination:
+                                        Grades(courseName: selectedCourse, grade: $grade, subjectId: selectedCourseID)){
+                            
+                            curentGradeStack(data: dataShare, currentGrade: "95", gradeLetter: "A")
+                        }
+                        
+                        Spacer()
+                        
+                        Button{
+                            
+                            openAttendanceSettings = true
+                        } label : {
+                            
+                            attendanceStack(data: dataShare, attendance: attendance)
+                        }
+                        .sheet(isPresented: $openAttendanceSettings){
+                            
+                            VStack{
+                                
+                                Text("Attendance")
+                                    .foregroundColor(dataShare.textColor)
+                                    .font(Font.custom("Inter", size: 18))
+                                    .bold()
+                                    .padding(.top, 20)
+                                
+                                Spacer()
+                                
+                                customtextField(text: $attendance, title: "SET VALUE", imageName: "scope")
+                                
+                                Spacer()
+                            }
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            .background(Color(.sRGB, red: 27/255, green: 27/255, blue: 27/255))
+                        }
+                            
+                        
+                        Spacer()
+                    }
+                    .frame(width: 318)
+                    .padding(.top, 20)
+                    
+                    nextExamStack(data: dataShare, examName: "Midrem 1:\nMechanics")
+                        .padding(.top, 10)
+                    
+                    HStack{
+                        
+                        VStack{
+                            
+                            HStack{
+                                
+                                Text("GPA Trend")
+                                    .foregroundColor(dataShare.textColor)
+                                    .font(Font.custom("Inter", size: 22))
+                                    .bold()
+                                
+                                Spacer()
+                            }
+                            
+                            HStack{
+                                
+                                Text("Fall Semester Overview")
+                                    .foregroundColor(dataShare.milkyHoney)
+                                    .font(Font.custom("Inter", size: 13))
+                                
+                                Spacer()
+                            }
+                        }
+                        
+                        ZStack{
+                            
+                            Rectangle()
+                                .fill(dataShare.matchaCream.opacity(0.2))
+                                .frame(width: 85, height: 32)
+                                .cornerRadius(9999)
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 9999)
+                                        .stroke(dataShare.matchaCream, lineWidth: 0.3)
+                                )
+                            
+                            HStack{
+                                
+                                Image(systemName: "arrow.up")
+                                    .bold()
+                                
+                                Text("+2.4%")
+                                    .font(Font.custom("Inter", size: 12))
+                                    .bold()
+                            }
+                            .foregroundColor(dataShare.matchaCream)
+                        }
+                        .shadow(color: dataShare.matchaCream, radius: 15)
+                    }
+                    .frame(width: 318)
+                    .padding(.horizontal, 20)
+                    .padding(.top, 40)
+                    
+                    Chart {
+                        ForEach(data, id: \.0) { item in
+                            LineMark(
+                                x: .value("Date", item.0),
+                                y: .value("GPA", item.1)
+                            )
+                        }
+                    }
+                    .frame(height: 220)
+                    .padding(.horizontal, 35)
+                    .padding(.top, 15)
                     
                     Spacer()
                 }
-                
-                HStack{
-                    ProgressView(value: dataShare.goalProgress[className])
-                        .tint(.pink)
-                        .padding(.horizontal, 40)
-                }
+                .frame(maxWidth: .infinity)
             }
-            .frame(maxWidth: .infinity, maxHeight: 110)
-            .background(Color(.sRGB, red: 35/255, green: 35/255, blue: 35/255, opacity: 0.7))
-            .cornerRadius(25)
-            .padding(.horizontal, 20)
-            .padding(.top, 25)
-           
-            
-            List{
-                let array = dataShare.mathGrades.map {(key, value) in (name: key, value: value)}
-                
-                
-                ForEach(array, id: \.name) { item in
-                        HStack {
-                            Text(item.name)
-                            Spacer()
-                            Text("\(item.value)")
-                        }
-                        .padding(.horizontal, 20)
-                        .swipeActions(edge: .trailing) {
-                             Button(role: .destructive) {
-                                 dataShare.mathGrades.removeValue(forKey: item.name)
-                             } label: {
-                                 Label("Удалить", systemImage: "trash")
-                             }
-
-                             Button {
-                                 
-                             } label: {
-                                 Label("Изменить", systemImage: "pencil")
-                             }
-                             .tint(.blue)
-                         }
-                        
-                    }
-
-            }
-            .frame(height: CGFloat(4) * 60)
-            .scrollContentBackground(.hidden)
-            .background(.black)
+            .background(Color(.sRGB, red: 27/255, green: 27/255, blue: 27/255))
             .ignoresSafeArea()
             .scrollIndicators(.hidden)
-            
-                    
-            Spacer()
         }
-        .background(Image("bg"))
     }
 }
 
 #Preview {
-    GradeListView(className: .constant("Math"))
+    GradeListView(dataShare: SharedData(), data: [(Date(), 3.4)])
 }

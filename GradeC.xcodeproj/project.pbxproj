@@ -6,14 +6,53 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		D70632B92F47686800BF9FC8 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = D70632B82F47686800BF9FC8 /* FirebaseAuth */; };
+		D70632BB2F47686800BF9FC8 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = D70632BA2F47686800BF9FC8 /* FirebaseFirestore */; };
+		D74944512F6167BD0002513C /* SubjectViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D74944502F6167AF0002513C /* SubjectViewModel.swift */; };
+		D74944532F616A2D0002513C /* Subject.swift in Sources */ = {isa = PBXBuildFile; fileRef = D74944522F616A240002513C /* Subject.swift */; };
+		D76750F82F54A7E0005A80FD /* AuthModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D76750F72F54A7D5005A80FD /* AuthModel.swift */; };
+		D76750FC2F559E80005A80FD /* CourseViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D76750FB2F559E79005A80FD /* CourseViewModel.swift */; };
+		D77988A02F45D93800DBA463 /* AppViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D779889F2F45D93300DBA463 /* AppViewModel.swift */; };
+		D7992D2C2F39D61800F437FC /* AvatarStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7992D1E2F39D61800F437FC /* AvatarStore.swift */; };
+		D7992D372F39D61800F437FC /* SharedModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7992D2A2F39D61800F437FC /* SharedModel.swift */; };
+		D7992D4B2F39E76F00F437FC /* GeadingSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7992D4A2F39E76900F437FC /* GeadingSystem.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		D72957492F22039D002B4C44 /* GradeC.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GradeC.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D74944502F6167AF0002513C /* SubjectViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubjectViewModel.swift; sourceTree = "<group>"; };
+		D74944522F616A240002513C /* Subject.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Subject.swift; sourceTree = "<group>"; };
+		D76750F72F54A7D5005A80FD /* AuthModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthModel.swift; sourceTree = "<group>"; };
+		D76750FB2F559E79005A80FD /* CourseViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CourseViewModel.swift; sourceTree = "<group>"; };
+		D779889F2F45D93300DBA463 /* AppViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppViewModel.swift; sourceTree = "<group>"; };
+		D7992D1E2F39D61800F437FC /* AvatarStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarStore.swift; sourceTree = "<group>"; };
+		D7992D2A2F39D61800F437FC /* SharedModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedModel.swift; sourceTree = "<group>"; };
+		D7992D4A2F39E76900F437FC /* GeadingSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeadingSystem.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		D729576F2F2204CA002B4C44 /* Exceptions for "GradeC" folder in "GradeC" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = D72957482F22039D002B4C44 /* GradeC */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		D729574B2F22039D002B4C44 /* GradeC */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				D729576F2F2204CA002B4C44 /* Exceptions for "GradeC" folder in "GradeC" target */,
+			);
 			path = GradeC;
+			sourceTree = "<group>";
+		};
+		D72957572F2203C7002B4C44 /* Resourses */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Resourses;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -23,6 +62,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D70632B92F47686800BF9FC8 /* FirebaseAuth in Frameworks */,
+				D70632BB2F47686800BF9FC8 /* FirebaseFirestore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -33,6 +74,8 @@
 			isa = PBXGroup;
 			children = (
 				D729574B2F22039D002B4C44 /* GradeC */,
+				D7992D492F39E6E500F437FC /* Models */,
+				D72957572F2203C7002B4C44 /* Resourses */,
 				D729574A2F22039D002B4C44 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -43,6 +86,21 @@
 				D72957492F22039D002B4C44 /* GradeC.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		D7992D492F39E6E500F437FC /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				D74944522F616A240002513C /* Subject.swift */,
+				D74944502F6167AF0002513C /* SubjectViewModel.swift */,
+				D76750FB2F559E79005A80FD /* CourseViewModel.swift */,
+				D76750F72F54A7D5005A80FD /* AuthModel.swift */,
+				D779889F2F45D93300DBA463 /* AppViewModel.swift */,
+				D7992D4A2F39E76900F437FC /* GeadingSystem.swift */,
+				D7992D2A2F39D61800F437FC /* SharedModel.swift */,
+				D7992D1E2F39D61800F437FC /* AvatarStore.swift */,
+			);
+			path = Models;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -62,9 +120,12 @@
 			);
 			fileSystemSynchronizedGroups = (
 				D729574B2F22039D002B4C44 /* GradeC */,
+				D72957572F2203C7002B4C44 /* Resourses */,
 			);
 			name = GradeC;
 			packageProductDependencies = (
+				D70632B82F47686800BF9FC8 /* FirebaseAuth */,
+				D70632BA2F47686800BF9FC8 /* FirebaseFirestore */,
 			);
 			productName = GradeC;
 			productReference = D72957492F22039D002B4C44 /* GradeC.app */;
@@ -94,6 +155,9 @@
 			);
 			mainGroup = D72957402F22039D002B4C44;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				D70632B72F47686700BF9FC8 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = D729574A2F22039D002B4C44 /* Products */;
 			projectDirPath = "";
@@ -119,6 +183,14 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D7992D2C2F39D61800F437FC /* AvatarStore.swift in Sources */,
+				D76750FC2F559E80005A80FD /* CourseViewModel.swift in Sources */,
+				D7992D4B2F39E76F00F437FC /* GeadingSystem.swift in Sources */,
+				D76750F82F54A7E0005A80FD /* AuthModel.swift in Sources */,
+				D74944512F6167BD0002513C /* SubjectViewModel.swift in Sources */,
+				D77988A02F45D93800DBA463 /* AppViewModel.swift in Sources */,
+				D7992D372F39D61800F437FC /* SharedModel.swift in Sources */,
+				D74944532F616A2D0002513C /* Subject.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -251,14 +323,18 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 9J275GWBAW;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = GradeC/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "\"\"";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleDarkContent;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -283,14 +359,18 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 9J275GWBAW;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = GradeC/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "\"\"";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleDarkContent;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -332,6 +412,30 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		D70632B72F47686700BF9FC8 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.9.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		D70632B82F47686800BF9FC8 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D70632B72F47686700BF9FC8 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		D70632BA2F47686800BF9FC8 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D70632B72F47686700BF9FC8 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = D72957412F22039D002B4C44 /* Project object */;
 }

@@ -8,8 +8,21 @@
 import SwiftUI
 
 struct EventView: View {
+    
+    @ObservedObject private var dataShare = SharedData()
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        VStack{
+            ZStack{
+                
+            }
+            
+            VStack{
+                
+            }
+            
+        }
+        .background(dataShare.milkyHoney)
     }
 }
 
